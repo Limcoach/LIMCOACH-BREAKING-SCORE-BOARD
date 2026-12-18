@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: limcoach-breaking-score-board
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: limcoach-breaking-score-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "false"
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: limcoach-breaking-score-db
+    plan: free
+    databaseName: tkbreaking
+    user: tkbreaking

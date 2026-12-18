@@ -1,0 +1,1 @@
+{"name":"tk-breaking-live","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.js","dev":"node --watch server.js"},"dependencies":{"express":"^4.21.2","socket.io":"^4.8.1","pg":"^8.13.1","dotenv":"^16.4.7","xlsx":"^0.18.5","qrcode":"^1.5.4"},"engines":{"node":">=20"}}
