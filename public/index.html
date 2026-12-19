@@ -52,7 +52,7 @@ function rescore(id){run(async()=>{const judgeNo=+$('resJudge').value,reason=$('
 function exportResults(){run(async()=>{const r=await fetch(`/api/events/${state.event}/export`,{headers:{'x-access-token':state.token}});if(!r.ok)throw Error('내보내기 실패');const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='격파대회_결과.xlsx';a.click();URL.revokeObjectURL(a.href)})}
 const qs=new URLSearchParams(location.search);if(qs.has('token')){$('access').value=qs.get('token');login()}else if(localStorage.getItem('lastEvent'))$('access').placeholder='관리자 비밀번호';
 const oldDraw=draw;draw=function(){oldDraw();if(state.event&&(state.tab==='form'||state.tab==='board'))loadDetails().catch(e=>msg(e.message,true))};
-</script><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js">
+</script><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script>
 const drafts=new Map();let autoNext=true,holdSeconds=10;
 function saveDraft(){if(state.tab!=='form'||!state.selected)return;const fields=[...document.querySelectorAll('#view select[id^="s"],#difficulty,#penalty,#confirmed')].filter(e=>/^s\d+[ab]$/.test(e.id)||['difficulty','penalty','confirmed'].includes(e.id));if(fields.length)drafts.set(state.event+':'+state.selected,fields.map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));}
 function restoreDraft(){if(state.tab!=='form')return;for(const [id,v] of drafts.get(state.event+':'+state.selected)||[]){const e=$(id);if(e){if(e.type==='checkbox')e.checked=v;else e.value=v;}}}
